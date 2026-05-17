@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.novice.zsec_springboot.mapper.EmployeeMapper">
+
+    <select id="selectAll" resultType="com.novice.zsec_springboot.entity.Employee">
+        select * from employee
+        <where>
+            <if test="name != null">name like concat('%',#{name},'%')</if>
+        </where>
+        order by id desc
+    </select>
+
+    <insert id="insert" parameterType="com.novice.zsec_springboot.entity.Employee">
+        insert into employee (name,sex,phone,id_card,position,description)
+        values (#{name},#{sex},#{phone},#{idCard},#{position},#{description})
+    </insert>
+
+    <update id="updateById" parameterType="com.novice.zsec_springboot.entity.Employee">
+        update  employee set name=#{name},sex=#{sex},phone=#{phone},id_card=#{idCard},position=#{position},description=#{description}
+                         where id=#{id}
+    </update>
+
+    <select id="selectAvailableCouriers" resultType="com.novice.zsec_springboot.entity.Employee">
+        select * from employee
+        where position = '配送员' and status = '空闲'
+        order by id desc
+    </select>
+
+</mapper>

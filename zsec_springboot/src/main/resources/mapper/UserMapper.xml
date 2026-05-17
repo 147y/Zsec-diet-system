@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.novice.zsec_springboot.mapper.UserMapper">
+    <select id="selectByUserAccount" resultType="com.novice.zsec_springboot.entity.User">
+        select * from user where user_account = #{userAccount}
+    </select>
+    <insert id="insert" parameterType="com.novice.zsec_springboot.entity.User">
+        insert into user (user_account, user_password, user_name, phone)
+        values (#{userAccount}, #{userPassword}, #{userName}, #{phone})
+    </insert>
+    <update id="update" parameterType="com.novice.zsec_springboot.entity.User">
+        update user
+        <set>
+            <if test="userName != null">user_name = #{userName},</if>
+            <if test="sex != null">sex = #{sex},</if>
+            <if test="phone != null">phone = #{phone},</if>
+            <if test="userImg != null">user_img = #{userImg},</if>
+            <if test="weight != null">weight = #{weight},</if>
+            <if test="height != null">height = #{height},</if>
+            <if test="birthDate != null">birth_date = #{birthDate},</if>
+            <if test="taste != null">taste = #{taste},</if>
+            <if test="taboo != null">taboo = #{taboo},</if>
+            <if test="goal != null">goal = #{goal},</if>
+        </set>
+        where id = #{id}
+    </update>
+</mapper>

@@ -1,0 +1,17 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-size: 14px;
+    color: #333333;
+}
+
+.card {
+    background-color: white;
+    padding: 10px;
+    border-radius: 5px;
+    box-shadow: 0 0 12px 5px rgba(0, 0, 0, .12);
+}
+
+.el-message-box {
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6) !important; /* 和你弹窗同款重阴影 */
+}

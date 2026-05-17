@@ -1,0 +1,47 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/order/order",
+    "pages/user/user",
+    "pages/settlement/settlement",
+    "pages/ai/ai"
+  ],
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationBarBackgroundColor": "#F8F8F8",
+    "backgroundColor": "#F8F8F8"
+  },
+  "tabBar": {
+    "color": "#666666",
+    "selectedColor": "#000000",
+    "borderStyle": "black",
+    "backgroundColor": "#FFFFFF",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "点单",
+        "iconPath": "static/cart1.png",
+        "selectedIconPath": "static/cart2.png"
+      },
+      {
+        "pagePath": "pages/order/order",
+        "text": "订单",
+        "iconPath": "static/order1.png",
+        "selectedIconPath": "static/order2.png"
+      },
+      {
+        "pagePath": "pages/ai/ai",
+        "text": "健康助手",
+        "iconPath": "static/robot1.png",
+        "selectedIconPath": "static/robot2.png"
+      },
+      {
+        "pagePath": "pages/user/user",
+        "text": "我的",
+        "iconPath": "static/user1.png",
+        "selectedIconPath": "static/user2.png"
+      }
+    ]
+  },
+  "usingComponents": {}
+}

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.novice.zsec_springboot.mapper.DishMapper">
+
+    <select id="selectAll" resultType="com.novice.zsec_springboot.entity.Dish">
+        select * from dish
+        <where>
+            <if test="name != null">name like concat('%',#{name},'%')</if>
+            <if test="taste != null">and taste = #{taste}</if>
+            <if test="goal != null">and goal = #{goal}</if>
+        </where>
+        order by id desc
+    </select>
+
+    <insert id="insert" parameterType="com.novice.zsec_springboot.entity.Dish" useGeneratedKeys="true" keyProperty="id">
+        insert into dish (name,img_url,price,protein,carbohydrate,fat,calorie,taste,taboo,goal,description)
+        values (#{name},#{imgUrl},#{price},#{protein},#{carbohydrate},#{fat},#{calorie},#{taste},#{taboo},#{goal},#{description})
+    </insert>
+
+    <update id="updateById" parameterType="com.novice.zsec_springboot.entity.Dish">
+        update  dish set name=#{name},img_url=#{imgUrl},price=#{price},protein=#{protein},carbohydrate=#{carbohydrate},fat=#{fat},calorie=#{calorie},taste=#{taste},taboo=#{taboo},goal=#{goal},description=#{description}
+        where id=#{id}
+    </update>
+
+    <update id="updateStatus" parameterType="com.novice.zsec_springboot.entity.Dish">
+        update dish set status=#{status}
+        where id=#{id}
+    </update>
+
+</mapper>
